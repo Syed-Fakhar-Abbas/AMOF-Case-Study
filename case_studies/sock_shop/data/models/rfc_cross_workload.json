@@ -1,0 +1,26 @@
+{
+  "W1_NORMAL": {
+    "accuracy": 1.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "n_samples": 12600,
+    "n_degraded": 0
+  },
+  "W2_STRESS": {
+    "accuracy": 0.9331,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "n_samples": 12600,
+    "n_degraded": 843
+  },
+  "W3_EXTREME": {
+    "accuracy": 0.9488,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "n_samples": 12600,
+    "n_degraded": 645
+  }
+}

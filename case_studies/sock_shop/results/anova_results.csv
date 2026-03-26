@@ -1,0 +1,7 @@
+metric,f_statistic,p_value,significance
+cpu,1.6056,0.19832250633534448,ns
+memory,9.533,3.4938111843201804e-05,***
+latency,2.0991,0.11063019795800343,ns
+coupling,,,ns
+cohesion,,,ns
+granularity,41.893,2.4761904845432776e-14,***

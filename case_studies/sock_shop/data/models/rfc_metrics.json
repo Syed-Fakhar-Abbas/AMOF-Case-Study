@@ -1,0 +1,66 @@
+{
+  "accuracy": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "confusion_matrix": [
+    [
+      7262,
+      0
+    ],
+    [
+      0,
+      298
+    ]
+  ],
+  "classification_report": {
+    "0": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 7262.0
+    },
+    "1": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 298.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 7560.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 7560.0
+    }
+  },
+  "cv_f1_mean": 1.0,
+  "cv_f1_std": 0.0,
+  "feature_importance": {
+    "cpu": 0.23920765097903174,
+    "memory": 0.012551403768542167,
+    "latency": 0.3274080706163552,
+    "coupling": 0.3028023578034534,
+    "cohesion": 0.009091621440933272,
+    "granularity": 0.10893889539168426
+  },
+  "n_samples": 37800,
+  "n_train": 30240,
+  "n_test": 7560,
+  "n_degraded": 1488,
+  "n_normal": 36312,
+  "degradation_thresholds": {
+    "cpu_usage": 0.8,
+    "memory_usage": 0.85,
+    "latency_p95_ms": 500.0,
+    "error_rate": 0.05,
+    "rule": "degraded = True if ANY threshold exceeded"
+  },
+  "timestamp": "2026-02-10T23:25:50.586077"
+}

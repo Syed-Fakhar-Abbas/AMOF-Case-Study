@@ -1,0 +1,109 @@
+# =============================================================================
+# Experiment Matrix
+# =============================================================================
+# Defines WHAT experiments to run. The orchestrator reads this file and
+# executes every combination of approach × workload × run.
+#
+# Total per app = len(approaches) × len(workloads) × runs_per_combination
+#               = 4 × 3 × 5 = 60 experiments
+# Total across 3 apps = 180 experiments
+# =============================================================================
+
+runs_per_combination: 5
+
+# ---------------------------------------------------------------------------
+# Approaches to compare
+# ---------------------------------------------------------------------------
+approaches:
+  - name: "STATIC"
+    type: "baseline"
+    description: "Fixed replica count, no autoscaling"
+    config:
+      replicas: 1
+
+  - name: "HPA"
+    type: "baseline"
+    description: "Kubernetes Horizontal Pod Autoscaler"
+    config:
+      cpu_target_utilization: 70
+      memory_target_utilization: 80
+      min_replicas: 1
+      max_replicas: 5
+      scale_down_stabilization_seconds: 60
+      scale_up_stabilization_seconds: 0
+
+  - name: "RULE_BASED"
+    type: "baseline"
+    description: "Threshold-based autoscaling rules"
+    config:
+      rules:
+        - condition: "cpu > 0.80"
+          action: "scale_up"
+          delta: 1
+        - condition: "cpu < 0.30"
+          action: "scale_down"
+          delta: 1
+        - condition: "memory > 0.85"
+          action: "scale_up"
+          delta: 1
+      min_replicas: 1
+      max_replicas: 5
+      evaluation_interval_seconds: 30
+
+  - name: "AMOF"
+    type: "framework"
+    description: "Adaptive Microservice Optimization Framework (RFC + DQN)"
+    config:
+      use_rfc: true
+      use_dqn: true
+      rfc_model_path: "case_studies/online_boutique/data/models/rfc_model.joblib"
+      dqn_model_path: "case_studies/online_boutique/data/models/dqn_model.pth"
+
+# ---------------------------------------------------------------------------
+# Workload patterns
+# ---------------------------------------------------------------------------
+workloads:
+  - name: "W1_NORMAL"
+    description: "Normal operating conditions"
+    duration_minutes: 10
+    concurrent_users: 100
+    requests_per_second: 50
+    ramp_up_seconds: 30           # Gradual ramp-up
+
+  - name: "W2_STRESS"
+    description: "High load stress test"
+    duration_minutes: 10
+    concurrent_users: 300
+    requests_per_second: 150
+    ramp_up_seconds: 60
+
+  - name: "W3_EXTREME"
+    description: "Extreme peak load"
+    duration_minutes: 10
+    concurrent_users: 500
+    requests_per_second: 300
+    ramp_up_seconds: 60
+
+# ---------------------------------------------------------------------------
+# Experiment execution settings
+# ---------------------------------------------------------------------------
+execution:
+  # Time to wait after deploying approach before starting workload
+  warmup_seconds: 60
+  # Time to wait after workload ends before collecting final metrics
+  cooldown_seconds: 30
+  # Time between experiments to let the cluster stabilize
+  inter_experiment_gap_seconds: 120
+  # Reset cluster to baseline state between experiments
+  reset_between_experiments: true
+
+# ---------------------------------------------------------------------------
+# Data collection
+# ---------------------------------------------------------------------------
+collection:
+  # Metrics collected every N seconds (must match framework_config monitoring interval)
+  interval_seconds: 10
+  # Output format
+  output_format: "csv"
+  # File naming: {approach}_{workload}_{run}.csv
+  # Example: AMOF_W1_NORMAL_RUN3.csv

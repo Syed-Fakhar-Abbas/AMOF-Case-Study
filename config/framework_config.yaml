@@ -1,0 +1,132 @@
+# =============================================================================
+# AMOF Framework Configuration
+# =============================================================================
+# All global settings live here. Code reads from this file — NEVER hardcode.
+# To override per-environment, copy this file and point AMOF_CONFIG env var to it.
+# =============================================================================
+
+monitoring:
+  prometheus_url: "http://prometheus.local"
+  collection_interval_seconds: 10
+  scrape_timeout_seconds: 5
+  # How many seconds of historical data to query per collection
+  query_lookback_seconds: 15
+
+# ---------------------------------------------------------------------------
+# RFC — Random Forest Classifier for Degradation Detection
+# ---------------------------------------------------------------------------
+rfc:
+  # Model hyperparameters
+  n_estimators: 100
+  max_depth: 10
+  min_samples_split: 5
+  min_samples_leaf: 2
+  class_weight: "balanced"        # Handle imbalanced degraded/normal ratio
+  random_state: 42
+
+  # Train/test split
+  test_size: 0.2
+  validation_size: 0.1
+
+  # Degradation labeling thresholds (Decision 4)
+  # A sample is labeled degraded=True if ANY condition is met
+  degradation_thresholds:
+    cpu_usage: 0.80               # CPU utilization > 80%
+    memory_usage: 0.85            # Memory utilization > 85%
+    latency_p95_ms: 500.0         # P95 latency > 500ms
+    error_rate: 0.05              # Error rate > 5%
+
+# ---------------------------------------------------------------------------
+# DQN — Deep Q-Network for Action Selection
+# ---------------------------------------------------------------------------
+dqn:
+  # Architecture — MUST match paper Definition 1 and 2
+  state_size: 6                   # S = {cpu, mem, lat, gran, coup, coh}
+  action_size: 4                  # A = {Split, Merge, Reconfigure_coupling, Adjust_cohesion}
+
+  # Network architecture
+  hidden_layers: [128, 64]
+  dropout: 0.2
+  activation: "relu"
+
+  # Training hyperparameters
+  learning_rate: 0.001
+  gamma: 0.95                     # Discount factor
+  epsilon_start: 1.0
+  epsilon_end: 0.01
+  epsilon_decay: 0.995
+  batch_size: 32
+  replay_buffer_size: 10000
+  target_update_frequency: 10     # Update target network every N episodes
+  max_episodes: 1000
+
+  # Convergence criterion (Definition 4 from paper)
+  # Training stops when: |R_avg(t) - R_avg(t-window)| < epsilon
+  convergence:
+    epsilon: 0.001
+    window: 100
+
+# ---------------------------------------------------------------------------
+# Reward Function (Definition 3 from paper)
+# R(st, at, st+1) = w_cpu·ΔCPU + w_mem·ΔMEM + w_lat·ΔLAT + R_penalty
+# ---------------------------------------------------------------------------
+reward:
+  weights:
+    w_cpu: 0.4
+    w_memory: 0.3
+    w_latency: 0.3
+
+  # Thresholds — reward only given if metric stays below threshold
+  thresholds:
+    tau_cpu: 0.70
+    tau_memory: 0.80
+    tau_latency_ms: 500.0
+
+  # Adaptation penalty
+  penalty:
+    lambda: 0.1                   # Penalty weight
+    tau_adapt_frequency: 5        # Max adaptations per evaluation window
+    window_seconds: 300           # Evaluation window (5 minutes)
+
+# ---------------------------------------------------------------------------
+# Scaling constraints
+# ---------------------------------------------------------------------------
+scaling:
+  min_replicas: 1
+  max_replicas: 10
+  cooldown_seconds: 60            # Minimum time between scaling actions per service
+
+# ---------------------------------------------------------------------------
+# Action-to-Kubernetes mapping (Decision 1 — Option A)
+# ---------------------------------------------------------------------------
+actions:
+  split:
+    description: "Scale out — increase replica count"
+    k8s_operation: "scale_up"
+    replica_delta: 1
+
+  merge:
+    description: "Scale in — decrease replica count"
+    k8s_operation: "scale_down"
+    replica_delta: -1
+
+  reconfigure_coupling:
+    description: "Adjust resource limits to reduce inter-service pressure"
+    k8s_operation: "adjust_resources"
+    cpu_limit_delta: "100m"       # Increase CPU limit by 100 millicores
+    memory_limit_delta: "64Mi"    # Increase memory limit by 64Mi
+
+  adjust_cohesion:
+    description: "Modify traffic routing weights via Istio"
+    k8s_operation: "adjust_traffic"
+    # Traffic shifting percentage toward healthier instances
+    weight_shift_percent: 20
+
+# ---------------------------------------------------------------------------
+# Logging
+# ---------------------------------------------------------------------------
+logging:
+  level: "INFO"                   # DEBUG, INFO, WARNING, ERROR
+  log_dir: "logs"
+  log_adaptations: true           # Log every adaptation decision to JSON
+  log_metrics: true               # Log collected metrics to CSV

@@ -1,0 +1,17 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: sock-shop-monitor
+  namespace: sock-shop
+  labels:
+    app: sock-shop
+spec:
+  namespaceSelector:
+    matchNames:
+      - sock-shop
+  selector:
+    matchLabels: {}
+  endpoints:
+    - port: http
+      interval: 15s
+      path: /metrics

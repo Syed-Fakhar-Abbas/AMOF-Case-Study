@@ -1,0 +1,29 @@
+\begin{table}[htbp]
+\centering
+\caption{Pairwise comparisons — AMOF vs baselines}
+\label{tab:pairwise}
+\begin{tabular}{llrrrrl}
+\hline
+Comparison & Metric & \%Change & $t$ & $p$ & Cohen's $d$ & Sig. \\
+\hline
+AMOF vs STATIC & cpu & +132.9\% & 24.77 & 2.01e-132 & 0.354 & *** \\
+AMOF vs STATIC & memory & -33.9\% & -40.92 & 0.00e+00 & -0.583 & *** \\
+AMOF vs STATIC & latency & +1.5\% & 0.54 & 0.5904 & 0.008 & ns \\
+AMOF vs STATIC & coupling & +0.7\% & 0.23 & 0.8147 & 0.003 & ns \\
+AMOF vs STATIC & cohesion & +1.0\% & 7.74 & 1.02e-14 & 0.110 & *** \\
+AMOF vs STATIC & granularity & +0.6\% & 1.27 & 0.2032 & 0.018 & ns \\
+AMOF vs HPA & cpu & -45.2\% & -17.30 & 2.23e-66 & -0.246 & *** \\
+AMOF vs HPA & memory & -48.0\% & -62.56 & 0.00e+00 & -0.890 & *** \\
+AMOF vs HPA & latency & +30.3\% & 9.06 & 1.37e-19 & 0.129 & *** \\
+AMOF vs HPA & coupling & +0.4\% & 0.13 & 0.8927 & 0.002 & ns \\
+AMOF vs HPA & cohesion & +1.1\% & 9.48 & 2.83e-21 & 0.135 & *** \\
+AMOF vs HPA & granularity & -1.0\% & -2.46 & 0.0139 & -0.035 & * \\
+AMOF vs RULE_BASED & cpu & +131.0\% & 24.54 & 3.86e-130 & 0.351 & *** \\
+AMOF vs RULE_BASED & memory & -34.6\% & -40.60 & 0.00e+00 & -0.578 & *** \\
+AMOF vs RULE_BASED & latency & +3.1\% & 1.10 & 0.2733 & 0.016 & ns \\
+AMOF vs RULE_BASED & coupling & +0.4\% & 0.13 & 0.8934 & 0.002 & ns \\
+AMOF vs RULE_BASED & cohesion & +1.3\% & 10.01 & 1.56e-23 & 0.142 & *** \\
+AMOF vs RULE_BASED & granularity & +0.6\% & 1.28 & 0.2018 & 0.018 & ns \\
+\hline
+\end{tabular}
+\end{table}

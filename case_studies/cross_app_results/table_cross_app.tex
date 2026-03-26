@@ -1,0 +1,29 @@
+\begin{table*}[htbp]
+\centering
+\caption{Cross-application comparison — AMOF vs baselines}
+\label{tab:cross_app}
+\begin{tabular}{llllrrrrl}
+\hline
+Application & Comparison & Metric & AMOF & Baseline & \%Change & Cohen's $d$ & Sig. \\
+\hline
+Online Boutique & AMOF vs STATIC & cpu & 0.0275 & 0.0118 & +132.9\% & 0.354 & *** \\
+Online Boutique & AMOF vs STATIC & memory & 0.0187 & 0.0283 & -33.9\% & -0.583 & *** \\
+Online Boutique & AMOF vs STATIC & latency & 0.1719 & 0.1694 & +1.5\% & 0.008 & ns \\
+Online Boutique & AMOF vs HPA & cpu & 0.0275 & 0.0502 & -45.2\% & -0.246 & *** \\
+Online Boutique & AMOF vs HPA & memory & 0.0187 & 0.0359 & -48.0\% & -0.890 & *** \\
+Online Boutique & AMOF vs HPA & latency & 0.1719 & 0.1319 & +30.3\% & 0.129 & *** \\
+Online Boutique & AMOF vs RULE_BASED & cpu & 0.0275 & 0.0119 & +131.0\% & 0.351 & *** \\
+Online Boutique & AMOF vs RULE_BASED & memory & 0.0187 & 0.0286 & -34.6\% & -0.578 & *** \\
+Online Boutique & AMOF vs RULE_BASED & latency & 0.1719 & 0.1668 & +3.1\% & 0.016 & ns \\
+Sock Shop & AMOF vs STATIC & cpu & 0.0098 & 0.0098 & -0.5\% & -0.002 & ns \\
+Sock Shop & AMOF vs STATIC & memory & 0.0678 & 0.0673 & +0.7\% & 0.008 & ns \\
+Sock Shop & AMOF vs STATIC & latency & 0.0341 & 0.0368 & -7.3\% & -0.018 & ns \\
+Sock Shop & AMOF vs HPA & cpu & 0.0098 & 0.0122 & -20.0\% & -0.064 & *** \\
+Sock Shop & AMOF vs HPA & memory & 0.0678 & 0.0760 & -10.7\% & -0.116 & *** \\
+Sock Shop & AMOF vs HPA & latency & 0.0341 & 0.0222 & +54.1\% & 0.097 & *** \\
+Sock Shop & AMOF vs RULE_BASED & cpu & 0.0098 & 0.0099 & -1.4\% & -0.004 & ns \\
+Sock Shop & AMOF vs RULE_BASED & memory & 0.0678 & 0.0668 & +1.5\% & 0.017 & ns \\
+Sock Shop & AMOF vs RULE_BASED & latency & 0.0341 & 0.0337 & +1.3\% & 0.003 & ns \\
+\hline
+\end{tabular}
+\end{table*}

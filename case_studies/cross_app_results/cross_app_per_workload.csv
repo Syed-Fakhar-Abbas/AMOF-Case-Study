@@ -1,0 +1,19 @@
+app,workload,metric,amof_mean,hpa_mean,pct_change,significance,cohens_d
+Online Boutique,W1_NORMAL,cpu,0.019629,0.022964,-14.52,**,-0.0779
+Online Boutique,W1_NORMAL,memory,0.017064,0.033501,-49.06,***,-0.9073
+Online Boutique,W1_NORMAL,latency,0.150896,0.10584,42.57,***,0.156
+Online Boutique,W2_STRESS,cpu,0.027089,0.056634,-52.17,***,-0.3101
+Online Boutique,W2_STRESS,memory,0.019409,0.03619,-46.37,***,-0.8567
+Online Boutique,W2_STRESS,latency,0.166842,0.125404,33.04,***,0.1375
+Online Boutique,W3_EXTREME,cpu,0.035707,0.070928,-49.66,***,-0.2975
+Online Boutique,W3_EXTREME,memory,0.019672,0.03814,-48.42,***,-0.9164
+Online Boutique,W3_EXTREME,latency,0.197865,0.164552,20.24,***,0.0998
+Sock Shop,W1_NORMAL,cpu,0.00614,0.006734,-8.82,ns,-0.0375
+Sock Shop,W1_NORMAL,memory,0.064099,0.066749,-3.97,*,-0.0456
+Sock Shop,W1_NORMAL,latency,0.014086,0.015754,-10.59,ns,-0.0302
+Sock Shop,W2_STRESS,cpu,0.010418,0.01085,-3.98,ns,-0.0134
+Sock Shop,W2_STRESS,memory,0.06662,0.07329,-9.1,***,-0.1074
+Sock Shop,W2_STRESS,latency,0.030886,0.031483,-1.9,ns,-0.0052
+Sock Shop,W3_EXTREME,cpu,0.012699,0.018974,-33.07,***,-0.1151
+Sock Shop,W3_EXTREME,memory,0.072756,0.087845,-17.18,***,-0.1749
+Sock Shop,W3_EXTREME,latency,0.057448,0.019241,198.56,***,0.2236

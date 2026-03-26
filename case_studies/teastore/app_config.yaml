@@ -1,0 +1,77 @@
+# =============================================================================
+# Case Study 3: Descartes Research TeaStore
+# =============================================================================
+# TODO: Fill in after Phase 7
+# Repository: https://github.com/DescartesResearch/TeaStore
+# =============================================================================
+
+app:
+  name: "teastore"
+  namespace: "teastore"
+  description: "Descartes Research TeaStore — 5-service reference application"
+  repository: "https://github.com/DescartesResearch/TeaStore"
+
+services:
+  teastore-webui:
+    type: "gateway"
+    port: 8080
+    dependencies: [teastore-auth, teastore-persistence, teastore-recommender, teastore-image]
+    scalable: true
+
+  teastore-auth:
+    type: "backend"
+    port: 8080
+    dependencies: [teastore-persistence]
+    scalable: true
+
+  teastore-persistence:
+    type: "backend"
+    port: 8080
+    dependencies: [teastore-db]
+    scalable: true
+
+  teastore-recommender:
+    type: "backend"
+    port: 8080
+    dependencies: [teastore-persistence]
+    scalable: true
+
+  teastore-image:
+    type: "backend"
+    port: 8080
+    dependencies: [teastore-persistence]
+    scalable: true
+
+  teastore-db:
+    type: "datastore"
+    port: 3306
+    dependencies: []
+    scalable: false
+
+design_metrics:
+  coupling:
+    source: "istio"
+    normalization: "min-max"
+  cohesion:
+    source: "istio"
+    normalization: "min-max"
+  granularity:
+    method: "dependency_ratio"
+    normalization: "min-max"
+
+workload:
+  external_url: "http://localhost:30080"
+  tool: "hey"
+  endpoints:
+    - path: "/"
+      method: "GET"
+      weight: 40
+    - path: "/tools.descartes.teastore.webui/category"
+      method: "GET"
+      weight: 30
+    - path: "/tools.descartes.teastore.webui/cart"
+      method: "GET"
+      weight: 20
+    - path: "/tools.descartes.teastore.webui/login"
+      method: "POST"
+      weight: 10

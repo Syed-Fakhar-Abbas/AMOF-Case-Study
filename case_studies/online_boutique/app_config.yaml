@@ -1,0 +1,209 @@
+# =============================================================================
+# Case Study 1: Google Online Boutique
+# =============================================================================
+# Application-specific configuration. The framework reads this file to
+# understand the service topology, dependency graph, and how to collect
+# design metrics for this particular application.
+# =============================================================================
+
+app:
+  name: "online-boutique"
+  namespace: "gob"
+  description: "Google's microservices demo — 11-service e-commerce application"
+  repository: "https://github.com/GoogleCloudPlatform/microservices-demo"
+  kubectl_prefix: "microk8s kubectl"
+
+# ---------------------------------------------------------------------------
+# Service topology and dependency graph
+# ---------------------------------------------------------------------------
+# This is the SINGLE SOURCE OF TRUTH for the app's architecture.
+# Granularity, coupling, and cohesion metrics are derived from this graph.
+# ---------------------------------------------------------------------------
+services:
+  frontend:
+    type: "gateway"
+    port: 8080
+    protocol: "http"
+    dependencies:
+      - adservice
+      - cartservice
+      - productcatalogservice
+      - currencyservice
+      - checkoutservice
+      - recommendationservice
+      - shippingservice
+    scalable: true
+    description: "Web frontend serving user traffic"
+
+  cartservice:
+    type: "backend"
+    port: 7070
+    protocol: "grpc"
+    dependencies:
+      - redis-cart
+    scalable: true
+    description: "Shopping cart management"
+
+  checkoutservice:
+    type: "backend"
+    port: 5050
+    protocol: "grpc"
+    dependencies:
+      - cartservice
+      - productcatalogservice
+      - currencyservice
+      - paymentservice
+      - shippingservice
+      - emailservice
+    scalable: true
+    description: "Checkout and order processing"
+
+  productcatalogservice:
+    type: "backend"
+    port: 3550
+    protocol: "grpc"
+    dependencies: []
+    scalable: true
+    description: "Product listing and search"
+
+  currencyservice:
+    type: "backend"
+    port: 7000
+    protocol: "grpc"
+    dependencies: []
+    scalable: true
+    description: "Currency conversion"
+
+  paymentservice:
+    type: "backend"
+    port: 50051
+    protocol: "grpc"
+    dependencies: []
+    scalable: true
+    description: "Payment processing"
+
+  shippingservice:
+    type: "backend"
+    port: 50052
+    protocol: "grpc"
+    dependencies: []
+    scalable: true
+    description: "Shipping cost estimation and tracking"
+
+  emailservice:
+    type: "backend"
+    port: 8080
+    protocol: "grpc"
+    dependencies: []
+    scalable: true
+    description: "Order confirmation emails"
+
+  recommendationservice:
+    type: "backend"
+    port: 8080
+    protocol: "grpc"
+    dependencies:
+      - productcatalogservice
+    scalable: true
+    description: "Product recommendations"
+
+  adservice:
+    type: "backend"
+    port: 9555
+    protocol: "grpc"
+    dependencies: []
+    scalable: true
+    description: "Advertisement serving"
+
+  redis-cart:
+    type: "datastore"
+    port: 6379
+    protocol: "tcp"
+    dependencies: []
+    scalable: false
+    description: "Redis cache for cart data — stateful, do not scale"
+
+# ---------------------------------------------------------------------------
+# Design metrics configuration
+# ---------------------------------------------------------------------------
+design_metrics:
+  coupling:
+    # Coupling = normalized inter-service call rate
+    # Higher calls/sec between services = tighter coupling
+    source: "istio"
+    query: |
+      sum(rate(istio_requests_total{
+        reporter="source",
+        destination_workload_namespace="NAMESPACE"
+      }[INTERVAL])) by (source_workload, destination_workload)
+    normalization: "min-max"
+    # Coupling ranges from paper Table 3
+    # Loose: 0.1-0.2, Medium: 0.3-0.5, Tight: 0.6-1.0
+
+  cohesion:
+    # Cohesion = ratio of internal processing to external calls
+    # High internal work relative to forwarding = high cohesion
+    source: "istio"
+    query_internal: |
+      sum(rate(istio_request_duration_seconds_sum{
+        reporter="destination",
+        destination_workload_namespace="NAMESPACE"
+      }[INTERVAL])) by (destination_workload)
+    query_external: |
+      sum(rate(istio_requests_total{
+        reporter="source",
+        source_workload_namespace="NAMESPACE"
+      }[INTERVAL])) by (source_workload)
+    normalization: "min-max"
+    # Cohesion ranges from paper Table 3
+    # Low: 0.1-0.3, Medium: 0.4-0.6, High: 0.7-1.0
+
+  granularity:
+    # Granularity = f(dependency_count, total_services)
+    # Computed from the dependency graph above (static + dynamic pod count)
+    method: "dependency_ratio"
+    normalization: "min-max"
+    # Granularity ranges from paper Table 3
+    # Low: 0.1-0.2, Medium: 0.3-0.5, High: 0.6-1.0
+
+# ---------------------------------------------------------------------------
+# Workload generation target
+# ---------------------------------------------------------------------------
+workload:
+  # In-cluster URL
+  internal_url: "http://frontend.gob.svc.cluster.local:80"
+  # External access (via /etc/hosts)
+  external_url: "http://boutique.local"
+  tool: "hey"
+  # Endpoints to hit during load testing
+  endpoints:
+    - path: "/"
+      method: "GET"
+      weight: 40            # 40% of traffic
+    - path: "/product/OLJCESPC7Z"
+      method: "GET"
+      weight: 30
+    - path: "/cart"
+      method: "GET"
+      weight: 20
+    - path: "/cart/checkout"
+      method: "POST"
+      weight: 10
+
+# ---------------------------------------------------------------------------
+# HPA baseline configurations (approach-specific for this app)
+# ---------------------------------------------------------------------------
+hpa_configs:
+  frontend:
+    min_replicas: 1
+    max_replicas: 10
+    cpu_target: 70
+    memory_target: 80
+  cartservice:
+    min_replicas: 1
+    max_replicas: 5
+    cpu_target: 70
+  checkoutservice:
+    min_replicas: 1
+    max_replicas: 5
+    cpu_target: 70

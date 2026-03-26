@@ -1,0 +1,19 @@
+comparison,metric,amof_mean,baseline_mean,pct_change,t_statistic,p_value,significance,cohens_d,effect_size
+AMOF vs STATIC,cpu,0.009753,0.009803,-0.52,-0.1289,0.8974112338028737,ns,-0.0016,negligible
+AMOF vs STATIC,memory,0.067825,0.067334,0.73,0.6421,0.5208285782722457,ns,0.0081,negligible
+AMOF vs STATIC,latency,0.03414,0.036834,-7.31,-1.3984,0.16199700970878453,ns,-0.0176,negligible
+AMOF vs STATIC,coupling,0.111735,0.111735,0.0,0.0,1.0,ns,0.0,negligible
+AMOF vs STATIC,cohesion,0.94898,0.94898,0.0,0.0,1.0,ns,0.0,negligible
+AMOF vs STATIC,granularity,0.868832,0.868263,0.07,0.1945,0.845794191161776,ns,0.0025,negligible
+AMOF vs HPA,cpu,0.009753,0.012186,-19.97,-5.0947,3.520392671783156e-07,***,-0.0642,negligible
+AMOF vs HPA,memory,0.067825,0.075961,-10.71,-9.1885,4.299505717987338e-20,***,-0.1158,negligible
+AMOF vs HPA,latency,0.03414,0.022159,54.06,7.6727,1.7542170131841223e-14,***,0.0967,negligible
+AMOF vs HPA,coupling,0.111735,0.111735,0.0,0.0,1.0,ns,0.0,negligible
+AMOF vs HPA,cohesion,0.94898,0.94898,0.0,0.0,1.0,ns,0.0,negligible
+AMOF vs HPA,granularity,0.868832,0.875438,-0.75,-2.3508,0.018742309406396297,*,-0.0296,negligible
+AMOF vs RULE_BASED,cpu,0.009753,0.009892,-1.41,-0.353,0.7240847048496022,ns,-0.0044,negligible
+AMOF vs RULE_BASED,memory,0.067825,0.066815,1.51,1.3217,0.18626815828489204,ns,0.0167,negligible
+AMOF vs RULE_BASED,latency,0.03414,0.033706,1.29,0.2379,0.8119848583100564,ns,0.003,negligible
+AMOF vs RULE_BASED,coupling,0.111735,0.111735,0.0,0.0,1.0,ns,0.0,negligible
+AMOF vs RULE_BASED,cohesion,0.94898,0.94898,0.0,0.0,1.0,ns,0.0,negligible
+AMOF vs RULE_BASED,granularity,0.868832,0.86826,0.07,0.1956,0.8449588218594642,ns,0.0025,negligible

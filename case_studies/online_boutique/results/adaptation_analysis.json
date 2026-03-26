@@ -1,0 +1,21 @@
+{
+  "total_adaptations": 333,
+  "avg_reward": -0.072634,
+  "std_reward": 0.044946,
+  "min_reward": -0.144932,
+  "max_reward": 0.012338,
+  "positive_reward_pct": 8.7,
+  "action_distribution": {
+    "RECONFIGURE_COUPLING": 179,
+    "ADJUST_COHESION": 41,
+    "MERGE": 68,
+    "SPLIT": 45
+  },
+  "service_distribution": {
+    "frontend": 138,
+    "checkoutservice": 108,
+    "cartservice": 21,
+    "currencyservice": 66
+  },
+  "n_adaptation_logs": 15
+}

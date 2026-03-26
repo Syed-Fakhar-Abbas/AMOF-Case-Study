@@ -1,0 +1,74 @@
+# =============================================================================
+# Experiment Matrix — Sock Shop (Calibrated Workloads)
+# =============================================================================
+# Workload intensity calibrated to achieve comparable resource utilization
+# to Online Boutique. Sock Shop's simpler HTTP architecture requires higher
+# RPS to reach similar stress levels.
+# =============================================================================
+
+experiment:
+  name: "AMOF Sock Shop Evaluation"
+  description: "4 approaches × 3 workloads × 5 runs = 60 experiments"
+  duration_seconds: 600
+  warmup_seconds: 60
+  cooldown_seconds: 30
+  gap_between_experiments: 120
+
+runs_per_combination: 5
+
+approaches:
+  - name: "STATIC"
+    type: "baseline"
+    description: "Fixed replicas, no autoscaling"
+    config:
+      replicas: 1
+
+  - name: "HPA"
+    type: "baseline"
+    description: "Kubernetes Horizontal Pod Autoscaler"
+    config:
+      min_replicas: 1
+      max_replicas: 10
+      cpu_target: 50
+      memory_target: 80
+
+  - name: "RULE_BASED"
+    type: "baseline"
+    description: "Threshold-based reactive scaling"
+    config:
+      cpu_upper: 80
+      cpu_lower: 30
+      scale_up_by: 1
+      scale_down_by: 1
+      check_interval: 30
+
+  - name: "AMOF"
+    type: "framework"
+    description: "Adaptive Microservice Optimization Framework (RFC + DQN)"
+    config:
+      use_rfc: true
+      use_dqn: true
+      rfc_model_path: "case_studies/sock_shop/data/models/rfc_model.joblib"
+      dqn_model_path: "case_studies/sock_shop/data/models/dqn_model.pth"
+
+workloads:
+  - name: "W1_NORMAL"
+    description: "Normal load — moderate traffic"
+    duration_minutes: 10
+    concurrent_users: 200
+    requests_per_second: 100
+    ramp_up_seconds: 30
+
+  - name: "W2_STRESS"
+    description: "Stress load — elevated traffic"
+    duration_minutes: 10
+    concurrent_users: 400
+    requests_per_second: 200
+    ramp_up_seconds: 30
+
+  - name: "W3_EXTREME"
+    description: "Extreme load — near capacity"
+    duration_minutes: 10
+    concurrent_users: 600
+    requests_per_second: 300
+    ramp_up_seconds: 30

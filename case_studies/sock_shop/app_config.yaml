@@ -1,0 +1,141 @@
+# =============================================================================
+# Case Study 2: Weaveworks Sock Shop
+# =============================================================================
+# TODO: Fill in after Phase 7
+# Repository: https://github.com/microservices-demo/microservices-demo
+# =============================================================================
+
+app:
+  name: "sock-shop"
+  namespace: "sock-shop"
+  kubectl_prefix: "microk8s kubectl"
+  frontend_url: "http://sockshop.local:30001"
+  description: "Weaveworks microservices demo — 13-service e-commerce (socks)"
+  repository: "https://github.com/microservices-demo/microservices-demo"
+
+services:
+  front-end:
+    type: "gateway"
+    port: 8079
+    has_direct_traffic: true
+    dependencies: [catalogue, carts, orders, user, payment, shipping]
+    scalable: true
+
+  catalogue:
+    type: "backend"
+    port: 80
+    has_direct_traffic: true
+    dependencies: [catalogue-db]
+    scalable: true
+
+  carts:
+    type: "backend"
+    port: 80
+    has_direct_traffic: true
+    dependencies: [carts-db]
+    scalable: true
+
+  orders:
+    type: "backend"
+    port: 80
+    has_direct_traffic: true
+    dependencies: [carts, catalogue, user, payment, shipping]
+    scalable: true
+
+  user:
+    type: "backend"
+    port: 80
+    has_direct_traffic: true
+    dependencies: [user-db]
+    scalable: true
+
+  payment:
+    type: "backend"
+    port: 80
+    has_direct_traffic: false
+    dependencies: []
+    scalable: true
+
+  shipping:
+    type: "backend"
+    port: 80
+    has_direct_traffic: false
+    dependencies: [queue-master]
+    scalable: true
+
+  queue-master:
+    type: "backend"
+    port: 80
+    has_direct_traffic: false
+    dependencies: [rabbitmq]
+    scalable: true
+
+  catalogue-db:
+    type: "datastore"
+    port: 3306
+    has_direct_traffic: false
+    dependencies: []
+    scalable: false
+
+  carts-db:
+    type: "datastore"
+    port: 27017
+    has_direct_traffic: false
+    dependencies: []
+    scalable: false
+
+  orders-db:
+    type: "datastore"
+    port: 27017
+    has_direct_traffic: false
+    dependencies: []
+    scalable: false
+
+  user-db:
+    type: "datastore"
+    port: 27017
+    has_direct_traffic: false
+    dependencies: []
+    scalable: false
+
+  rabbitmq:
+    type: "datastore"
+    port: 5672
+    has_direct_traffic: false
+    dependencies: []
+    scalable: false
+
+  session-db:
+    type: "datastore"
+    port: 6379
+    has_direct_traffic: false
+    dependencies: []
+    scalable: false
+
+design_metrics:
+  coupling:
+    source: "istio"
+    normalization: "min-max"
+  cohesion:
+    source: "istio"
+    normalization: "min-max"
+  granularity:
+    method: "dependency_ratio"
+    normalization: "min-max"
+
+workload:
+  external_url: "http://sockshop.local:30001"
+  tool: "hey"
+  endpoints:
+    - path: "/"
+      method: "GET"
+      weight: 40
+    - path: "/catalogue"
+      method: "GET"
+      weight: 30
+    - path: "/cart"
+      method: "GET"
+      weight: 20
+    - path: "/orders"
+      method: "GET"
+      weight: 10

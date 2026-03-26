@@ -1,0 +1,258 @@
+[
+  {
+    "timestamp": "2026-02-11T00:49:21.192169",
+    "step": 6,
+    "service": "front-end",
+    "degradation_prob": 0.55,
+    "action": "RECONFIGURE_COUPLING",
+    "action_idx": 2,
+    "reward": 0.0,
+    "reward_cpu": 0.0,
+    "reward_mem": 0.0,
+    "reward_lat": -0.0,
+    "reward_penalty": 0.0,
+    "state_before": [
+      0.03859439492225647,
+      0.07305145263671875,
+      0.4219427704811096,
+      0.23999999463558197,
+      0.5,
+      1.0
+    ],
+    "state_after": [
+      0.03859439492225647,
+      0.07305145263671875,
+      0.4493114948272705,
+      0.23999999463558197,
+      0.5,
+      1.0
+    ],
+    "replicas_before": 1,
+    "success": true,
+    "train_loss": null
+  },
+  {
+    "timestamp": "2026-02-11T00:50:30.930387",
+    "step": 13,
+    "service": "front-end",
+    "degradation_prob": 0.55,
+    "action": "MERGE",
+    "action_idx": 1,
+    "reward": 0.0,
+    "reward_cpu": 0.0,
+    "reward_mem": 0.0,
+    "reward_lat": 0.0,
+    "reward_penalty": 0.0,
+    "state_before": [
+      0.1271260380744934,
+      0.09638786315917969,
+      0.4586144983768463,
+      0.23999999463558197,
+      0.5,
+      1.0
+    ],
+    "state_after": [
+      0.1271260380744934,
+      0.09638786315917969,
+      0.4586144983768463,
+      0.23999999463558197,
+      0.5,
+      1.0
+    ],
+    "replicas_before": 1,
+    "success": true,
+    "train_loss": null
+  },
+  {
+    "timestamp": "2026-02-11T00:51:40.965232",
+    "step": 20,
+    "service": "front-end",
+    "degradation_prob": 0.54,
+    "action": "MERGE",
+    "action_idx": 1,
+    "reward": -0.019606877071825648,
+    "reward_cpu": -0.05103707488171255,
+    "reward_mem": 0.00269317626953125,
+    "reward_lat": 0.0,
+    "reward_penalty": 0.0,
+    "state_before": [
+      0.0878404751420021,
+      0.09111785888671875,
+      0.4559800922870636,
+      0.23999999463558197,
+      0.5,
+      1.0
+    ],
+    "state_after": [
+      0.13887755572795868,
+      0.0884246826171875,
+      0.4559800922870636,
+      0.23999999463558197,
+      0.5,
+      1.0
+    ],
+    "replicas_before": 1,
+    "success": true,
+    "train_loss": null
+  },
+  {
+    "timestamp": "2026-02-11T00:52:51.307519",
+    "step": 27,
+    "service": "front-end",
+    "degradation_prob": 0.54,
+    "action": "RECONFIGURE_COUPLING",
+    "action_idx": 2,
+    "reward": 0.0,
+    "reward_cpu": 0.0,
+    "reward_mem": 0.0,
+    "reward_lat": 0.0,
+    "reward_penalty": 0.0,
+    "state_before": [
+      0.13880817592144012,
+      0.09250450134277344,
+      0.4578079879283905,
+      0.23999999463558197,
+      0.5,
+      1.0
+    ],
+    "state_after": [
+      0.13880817592144012,
+      0.09250450134277344,
+      0.4571741819381714,
+      0.23999999463558197,
+      0.5,
+      1.0
+    ],
+    "replicas_before": 1,
+    "success": true,
+    "train_loss": null
+  },
+  {
+    "timestamp": "2026-02-11T00:54:01.399735",
+    "step": 34,
+    "service": "front-end",
+    "degradation_prob": 0.55,
+    "action": "ADJUST_COHESION",
+    "action_idx": 3,
+    "reward": 0.00023369867513706177,
+    "reward_cpu": 0.0005842466878426544,
+    "reward_mem": 0.0,
+    "reward_lat": 0.0,
+    "reward_penalty": 0.0,
+    "state_before": [
+      0.141187384724617,
+      0.09955978393554688,
+      0.46080297231674194,
+      0.23999999463558197,
+      0.5,
+      1.0
+    ],
+    "state_after": [
+      0.14060313999652863,
+      0.09955978393554688,
+      0.46080297231674194,
+      0.23999999463558197,
+      0.5,
+      1.0
+    ],
+    "replicas_before": 1,
+    "success": true,
+    "train_loss": null
+  },
+  {
+    "timestamp": "2026-02-11T00:55:11.156143",
+    "step": 41,
+    "service": "front-end",
+    "degradation_prob": 0.54,
+    "action": "MERGE",
+    "action_idx": 1,
+    "reward": -0.00961987072628701,
+    "reward_cpu": -0.030273832241742918,
+    "reward_mem": 0.008298873901367188,
+    "reward_lat": 0.0,
+    "reward_penalty": 0.0,
+    "state_before": [
+      0.11183968931436539,
+      0.08075332641601562,
+      0.46394509077072144,
+      0.23999999463558197,
+      0.5,
+      1.0
+    ],
+    "state_after": [
+      0.14211352169513702,
+      0.07245445251464844,
+      0.46394509077072144,
+      0.23999999463558197,
+      0.5,
+      1.0
+    ],
+    "replicas_before": 1,
+    "success": true,
+    "train_loss": null
+  },
+  {
+    "timestamp": "2026-02-11T00:56:21.210901",
+    "step": 48,
+    "service": "front-end",
+    "degradation_prob": 0.55,
+    "action": "MERGE",
+    "action_idx": 1,
+    "reward": 0.0,
+    "reward_cpu": 0.0,
+    "reward_mem": 0.0,
+    "reward_lat": -0.0,
+    "reward_penalty": 0.0,
+    "state_before": [
+      0.1419907659292221,
+      0.09899330139160156,
+      0.4637141227722168,
+      0.23999999463558197,
+      0.5,
+      1.0
+    ],
+    "state_after": [
+      0.1419907659292221,
+      0.09899330139160156,
+      0.46444547176361084,
+      0.23999999463558197,
+      0.5,
+      1.0
+    ],
+    "replicas_before": 1,
+    "success": true,
+    "train_loss": null
+  },
+  {
+    "timestamp": "2026-02-11T00:57:31.599848",
+    "step": 55,
+    "service": "front-end",
+    "degradation_prob": 0.54,
+    "action": "RECONFIGURE_COUPLING",
+    "action_idx": 2,
+    "reward": 0.008061618689026212,
+    "reward_cpu": 0.02015404672256553,
+    "reward_mem": 0.0,
+    "reward_lat": 0.0,
+    "reward_penalty": 0.0,
+    "state_before": [
+      0.1419209986925125,
+      0.08592796325683594,
+      0.4629897475242615,
+      0.23999999463558197,
+      0.5,
+      1.0
+    ],
+    "state_after": [
+      0.12176695466041565,
+      0.08592796325683594,
+      0.4629897475242615,
+      0.23999999463558197,
+      0.5,
+      1.0
+    ],
+    "replicas_before": 1,
+    "success": true,
+    "train_loss": null
+  }
+]

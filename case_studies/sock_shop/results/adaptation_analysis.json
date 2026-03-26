@@ -1,0 +1,18 @@
+{
+  "total_adaptations": 81,
+  "avg_reward": 0.000336,
+  "std_reward": 0.009273,
+  "min_reward": -0.024584,
+  "max_reward": 0.026876,
+  "positive_reward_pct": 40.7,
+  "action_distribution": {
+    "SPLIT": 6,
+    "MERGE": 36,
+    "ADJUST_COHESION": 25,
+    "RECONFIGURE_COUPLING": 14
+  },
+  "service_distribution": {
+    "front-end": 81
+  },
+  "n_adaptation_logs": 15
+}
